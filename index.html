@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Rosada - Detector de Intrusos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/speech@latest/dist/teachablemachine-speech.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏠 Casa Rosada - Detector de Intrusos</h1>
+            <p>Haz palmas para activar la alarma de seguridad</p>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Left panel - Controls -->
+            <div class="control-panel">
+                <div class="status-section">
+                    <h3>Estado del Sistema</h3>
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-text" id="statusText">INACTIVO</span>
+                    </div>
+                </div>
+
+                <div class="detection-section">
+                    <h3>Detección de Audio</h3>
+                    <div class="detection-info">
+                        <div class="detected-class">
+                            <label>Clase detectada:</label>
+                            <span id="detectedClass">Ninguna</span>
+                        </div>
+                        <div class="confidence-container">
+                            <label>Confianza:</label>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span class="confidence-percentage" id="confidencePercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-section">
+                    <h3>Controles</h3>
+                    <div class="button-container">
+                        <button id="startBtn" class="btn btn-primary">Iniciar Detección</button>
+                        <button id="stopBtn" class="btn btn-secondary" disabled>Detener</button>
+                        <button id="testBtn" class="btn btn-accent">Probar Alarma</button>
+                    </div>
+                </div>
+
+                <div class="sensitivity-section">
+                    <h3>Sensibilidad</h3>
+                    <div class="sensitivity-controls">
+                        <label for="sensitivitySlider">Umbral de detección:</label>
+                        <input type="range" id="sensitivitySlider" min="0.1" max="0.9" step="0.1" value="0.7">
+                        <span id="sensitivityValue">70%</span>
+                    </div>
+                </div>
+
+                <!-- Loading indicator -->
+                <div id="loadingIndicator" class="loading-indicator">
+                    <div class="loading-spinner"></div>
+                    <span>Cargando modelo de IA...</span>
+                </div>
+            </div>
+
+            <!-- Right panel - House visualization -->
+            <div class="house-panel">
+                <div id="p5-container"></div>
+                <div class="house-info">
+                    <div class="alarm-status" id="alarmStatus">
+                        <span class="alarm-text">Sistema Seguro</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>📋 Instrucciones:</h3>
+            <ul>
+                <li>Haz clic en "Iniciar Detección" para comenzar</li>
+                <li>Da palmas para activar la alarma</li>
+                <li>El sistema detectará automáticamente sonidos fuertes</li>
+                <li>La casa cambiará de color y mostrará "DETECTANDO INTRUSO"</li>
+                <li>Usa los botones de sensibilidad para ajustar la detección</li>
+            </ul>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="troubleshooting">
+            <h3>🔧 Solución de Problemas:</h3>
+            <ul>
+                <li><strong>Error de micrófono:</strong> Asegúrate de permitir el acceso al micrófono</li>
+                <li><strong>No detecta palmas:</strong> Aumenta la sensibilidad o haz palmas más fuertes</li>
+                <li><strong>Detecta ruido de fondo:</strong> Disminuye la sensibilidad</li>
+                <li><strong>Navegador no compatible:</strong> Usa Chrome, Firefox, Safari o Edge actualizado</li>
+            </ul>
+        </div>
+
+        <!-- Technical info -->
+        <div class="technical-info">
+            <h3>ℹ️ Información Técnica:</h3>
+            <p>Esta aplicación usa inteligencia artificial de Teachable Machine para detectar sonidos específicos. 
+            Detecta automáticamente "ruido de fondo" y "class 2" (palmas/sonidos fuertes) con alta precisión.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
